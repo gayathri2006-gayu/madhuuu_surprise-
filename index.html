@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Madhu ✨ (18/12)</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe6eb 0%, #fff0f3 50%, #ffccd5 100%);
+            color: #333; height: 100vh; width: 100vw; overflow: hidden;
+            display: flex; justify-content: center; align-items: center; position: relative;
+        }
+        .bg-effects {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0; overflow: hidden;
+        }
+        .floating-item {
+            position: absolute; bottom: -30px;
+            animation: floatUp 6s linear infinite; opacity: 0.75;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+        .page {
+            display: none; position: relative; z-index: 10; width: 92%;
+            max-width: 550px; max-height: 88vh; background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px; padding: 30px 25px; text-align: center;
+            box-shadow: 0 15px 35px rgba(214, 51, 108, 0.18);
+            animation: pageEnter 0.5s ease; flex-direction: column;
+            justify-content: center; align-items: center;
+        }
+        .page.active { display: flex; }
+        @keyframes pageEnter {
+            from { opacity: 0; transform: scale(0.92) translateY(15px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        h1, h2 { font-family: 'Dancing Script', cursive; color: #d6336c; }
+        h1 { font-size: 3rem; margin-bottom: 10px; }
+        h2 { font-size: 2.3rem; margin-bottom: 12px; }
+        .btn {
+            background: linear-gradient(45deg, #ff4d6d, #d6336c); color: white; border: none;
+            padding: 13px 28px; border-radius: 30px; font-size: 1rem; font-weight: 600;
+            cursor: pointer; margin-top: 20px; box-shadow: 0 6px 18px rgba(255, 77, 109, 0.35);
+            transition: transform 0.2s; position: relative; z-index: 20;
+        }
+        .btn:hover { transform: scale(1.05); }
+        .date-badge {
+            background: #ffccd5; color: #c9184a; padding: 6px 18px; border-radius: 20px;
+            font-weight: 700; font-size: 1rem; display: inline-block; margin-bottom: 12px;
+        }
+        .cake-box { margin: 20px 0; cursor: pointer; user-select: none; }
+        .candle {
+            width: 14px; height: 45px; margin: 0 auto; border-radius: 4px; position: relative;
+            background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff4d6d 5px, #ff4d6d 10px);
+        }
+        .flame {
+            width: 18px; height: 26px; position: absolute; top: -28px; left: -2px;
+            background: radial-gradient(circle, #fff700 20%, #ff8800 70%, #ff0000 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 18px #ffae00; animation: flicker 0.4s infinite alternate;
+        }
+        @keyframes flicker {
+            from { transform: scale(1) rotate(-3deg); }
+            to { transform: scale(1.1) rotate(3deg); }
+        }
+        .cake-base {
+            width: 140px; height: 55px; background: #ff8fa3; border-radius: 12px 12px 5px 5px;
+            margin: 0 auto; border-top: 10px solid #fff0f3; box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        .letter-box {
+            background: #fff8f9; border: 1.5px solid #ffd6e0; border-radius: 16px;
+            padding: 18px; text-align: left; font-size: 0.9rem; line-height: 1.75;
+            color: #444; max-height: 50vh; overflow-y: auto;
+        }
+        .google-header { width: 100%; margin-bottom: 10px; }
+        .google-logo { font-size: 1.8rem; font-weight: 700; margin-bottom: 6px; }
+        .g-blue { color: #4285F4; } .g-red { color: #EA4335; }
+        .g-yellow { color: #FBBC05; } .g-green { color: #34A853; }
+        .search-bar {
+            display: flex; align-items: center; justify-content: space-between;
+            background: #fff; border: 1px solid #dfe1e5; border-radius: 24px;
+            padding: 8px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            font-size: 0.9rem; color: #202124; font-weight: 500;
+        }
+        .photos-grid {
+            display: grid; grid-template-columns: repeat(5, 1fr);
+            gap: 6px; width: 100%; margin-top: 10px;
+        }
+        .photos-grid img {
+            width: 100%; height: 68px; object-fit: cover; border-radius: 8px;
+            border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+            cursor: pointer; transition: transform 0.25s;
+        }
+        .photos-grid img:hover { transform: scale(1.12); z-index: 5; }
+        #photoModal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); z-index: 200; justify-content: center;
+            align-items: center; flex-direction: column;
+        }
+        #photoModal img { max-width: 88%; max-height: 75vh; border-radius: 15px; border: 4px solid white; }
+        .teddy-box {
+            background: #fff0f3; border-radius: 18px; padding: 15px; margin: 12px 0;
+            border: 2px dashed #ff8fa3; min-height: 115px; display: flex;
+            flex-direction: column; justify-content: center; align-items: center; width: 100%;
+        }
+        .teddy-emoji { font-size: 3.5rem; animation: bounce 1s infinite alternate; }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+        .choice-btns {
+            display: flex; gap: 20px; justify-content: center; align-items: center;
+            margin-top: 15px; position: relative; width: 100%; height: 60px;
+        }
+        .btn-yes {
+            background: #2ec4b6; color: white; border: none; padding: 12px 30px;
+            border-radius: 25px; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(46, 196, 182, 0.4);
+        }
+        .btn-no {
+            background: #adb5bd; color: white; border: none; padding: 12px 26px;
+            border-radius: 25px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+        }
+        .envelope { font-size: 4.5rem; cursor: pointer; margin: 10px 0; transition: transform 0.3s; }
+        .envelope:hover { transform: scale(1.12); }
+        .secret-letter {
+            display: none; background: linear-gradient(135deg, #fff0f3, #ffffff);
+            border-left: 5px solid #ff4d6d; padding: 18px; border-radius: 14px;
+            text-align: left; font-size: 0.92rem; line-height: 1.75; color: #333;
+            box-shadow: 0 6px 20px rgba(214, 51, 108, 0.12); max-height: 55vh; overflow-y: auto;
+        }
+        .music-btn {
+            position: fixed; top: 18px; right: 18px; z-index: 100; background: #ff4d6d;
+            color: white; border: none; width: 42px; height: 42px; border-radius: 50%;
+            font-size: 1.1rem; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: none;
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <source src="song.mp3.mpeg" type="audio/mpeg">
+    </audio>
+
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+    <div class="bg-effects" id="bgEffects"></div>
+
+    <!-- PAGE 1 -->
+    <div class="page active" id="page1">
+        <span class="date-badge">✨ Special Day ✨</span>
+        <h1>Hey Madhu...</h1>
+        <p style="color:#666; line-height:1.6; margin-top:8px;">
+            Unakkaga oru chinna surprise ready pannirukken.<br>
+            Volume-ah konjam increase pannikko 🔊
+        </p>
+        <button class="btn" onclick="startJourney()">Tap to Open 💌</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="page2">
+        <span class="date-badge">🎂 18 / 12 🎂</span>
+        <h1>Happy Birthday Madhu! 🎉</h1>
+        <p style="color:#555; line-height:1.7; font-size:0.98rem; margin-top:8px;">
+            Intha naal en life-la romba mukkiyamana naal...<br>
+            Yen na, en ulagathula romba special-ana oruthanga porandha naal idhu! ✨<br>
+            Eppovume nee ipdiye sirichitte sandhoshama irukkanum.
+        </p>
+        <button class="btn" onclick="goToPage(3)">Make a Wish 🕯️</button>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="page3">
+        <h2>Blow the Candle, Madhu! 🎂</h2>
+        <p style="color:#666; font-size:0.9rem;">
+            Kannai moodi unakku pudichadha vendikko...<br>
+            Appuram candle-ah tap panni oodhu! 👇
+        </p>
+        <div class="cake-box" onclick="blowCandle()">
+            <div class="candle"><div class="flame" id="flame"></div></div>
+            <div class="cake-base"></div>
+        </div>
+        <p id="candleInstruction" style="font-size:0.85rem; color:#d6336c; font-weight:600;">(Tap the flame to blow ✨)</p>
+        <p id="wishDoneText" style="display:none; color:#2ec4b6; font-weight:700; margin-top:10px;">
+            Yayyy! 🎉 Un ellaa aasaigalum kandippa nadakkum Madhu! ✨
+        </p>
+        <button class="btn" id="afterCandleBtn" style="display:none;" onclick="goToPage(4)">Read My Wish Letter 💌</button>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page" id="page4">
+        <h2>For You, On Your Day 🌸</h2>
+        <div class="letter-box">
+            <p><strong>Dear Madhu,</strong></p><br>
+            <p>
+                Happy Birthday! Intha naal unakku evlo special-oh, adha vida enakku romba special. 
+                Life-la neraya per kitta pesuvom, pazhaguvom... aana oru sila per mattum dhaan 
+                namma manasukku romba pakkathula vandhu nippanga. Enakku nee apdi oru person.
+            </p><br>
+            <p>
+                Naan edhuvume sollamaleye en face-ah paathu en mood-ah purinjikira ore aal nee dhaan. 
+                Un kooda irukkum podhu mattum dhaan endha kavalaigalum illama romba nimmathiya feel panren. 
+                Un sirippum, un kovamum, nee pesura chinna chinna vishayangalum enakku avlo pudikkum.
+            </p><br>
+            <p>
+                Varra ellaa varushamum unakku best-ah amaiyanum. Nee nenacha ellaame unakku kidaikkanum. 
+                Epdi irundhalum, endha situation vandhalum, un pakkathula naan eppovume iruppen. 
+                Once again, Happiest Birthday Madhu! ✨🌷
+            </p>
+        </div>
+        <button class="btn" onclick="goToPage(5)">See Our Best Memories 📸</button>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div class="page" id="page5">
+        <div class="google-header">
+            <div class="google-logo">
+                <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
+            </div>
+            <div class="search-bar">
+                <span>🔍 Best Memories with Madhu ❤️</span>
+                <span>🎤</span>
+            </div>
+        </div>
+        <p style="font-size:0.78rem; color:#777;">About 10 priceless results found (Tap any photo to zoom)</p>
+        <div class="photos-grid" id="photosGrid"></div>
+        <button class="btn" onclick="goToPage(6)">One Quick Question... 👉</button>
+    </div>
+
+    <!-- PAGE 6 -->
+    <div class="page" id="page6">
+        <h2>Do You Like Me? 🥺✨</h2>
+        <div class="teddy-box">
+            <div class="teddy-emoji" id="teddyIcon">🧸</div>
+            <p id="teddySpeech" style="font-size:0.9rem; color:#c9184a; font-weight:600; margin-top:6px;">
+                Unmaiya sollu Madhu... unakku enna pudikkuma? 🙈
+            </p>
+        </div>
+        <div class="choice-btns">
+            <button class="btn-yes" onclick="yesClicked()">Yes, Romba! ❤️</button>
+            <button class="btn-no" id="noBtn" onclick="noClicked()">No 😜</button>
+        </div>
+    </div>
+
+    <!-- PAGE 7 -->
+    <div class="page" id="page7">
+        <h2>One Last Secret... 🎁</h2>
+        <p id="tapEnvText" style="color:#666; font-size:0.95rem;">
+            Keezha irukkura envelope-ah tap panni open pannu 👇
+        </p>
+        <div class="envelope" id="envelopeIcon" onclick="openSecretLetter()">💌</div>
+        <div class="secret-letter" id="secretLetterBox">
+            <p><strong>Madhu... 🤍</strong></p><br>
+            <p>Idha direct-ah un kitta epdi solradhu nu enakku theriyala, adhaan ipdi solren...</p><br>
+            <p>
+                En life-la naan romba adhigama nesikkira, romba mukkiyamana ore uyir nee dhaan. 
+                Unna pudikkum nu oru vaarthaila sonna adhu romba kammi. En santhosham, en nimmathi, 
+                en ulagame nee dhaan.
+            </p><br>
+            <p>
+                Namma bond-ku endha oru peru vaikkavum enakku viruppam illa — aana en uyir irukkura 
+                varaikkum unna naan evlo special-ah paathuppen nu en manasukku mattum dhaan theriyum. 
+                Nee illama en naal muzhusaagadhu.
+            </p><br>
+            <p style="color:#d6336c; font-weight:700; text-align:center;">
+                Always & Forever, You Mean Everything To Me. ✨❤️
+            </p>
+        </div>
+    </div>
+
+    <div id="photoModal" onclick="this.style.display='none'">
+        <img id="zoomedImg" src="" alt="Zoomed Memory">
+        <p style="color:white; margin-top:12px; font-size:0.9rem;">Tap anywhere to close</p>
+    </div>
+    <script>
+        var music = document.getElementById('bgMusic');
+        var musicBtn = document.getElementById('musicBtn');
+
+        function startJourney() {
+            if (music) { music.play().catch(function(e) {}); }
+            musicBtn.style.display = 'block';
+            goToPage(2);
+            startEffects();
+        }
+
+        function toggleMusic() {
+            if (music.paused) { music.play(); musicBtn.innerHTML = '🎵'; }
+            else { music.pause(); musicBtn.innerHTML = '🔇'; }
+        }
+
+        function goToPage(pageNum) {
+            var pages = document.querySelectorAll('.page');
+            for (var i = 0; i < pages.length; i++) { pages[i].classList.remove('active'); }
+            document.getElementById('page' + pageNum).classList.add('active');
+        }
+
+        function blowCandle() {
+            document.getElementById('flame').style.display = 'none';
+            document.getElementById('candleInstruction').innerHTML = "💨 Phoooo! Candle blown!";
+            document.getElementById('wishDoneText').style.display = 'block';
+            document.getElementById('afterCandleBtn').style.display = 'inline-block';
+            launchConfetti();
+        }
+
+        var grid = document.getElementById('photosGrid');
+        for (var i = 1; i <= 10; i++) {
+            (function(index) {
+                var img = document.createElement('img');
+                var extensions = ['.png', '.jpg', '.jpeg', '.JPG', '.PNG', '.webp'];
+                var extIndex = 0;
+                img.src = 'photo' + index + extensions[extIndex];
+                img.onerror = function() {
+                    extIndex++;
+                    if (extIndex < extensions.length) { this.src = 'photo' + index + extensions[extIndex]; }
+                };
+                img.onclick = function() {
+                    document.getElementById('zoomedImg').src = this.src;
+                    document.getElementById('photoModal').style.display = 'flex';
+                };
+                grid.appendChild(img);
+            })(i);
+        }
+
+        var noCount = 0;
+        var teddyMessages = [
+            "🧸 Ayyo! 'No' click pannadha Madhu... 'Yes'-ah click pannu! 🥺",
+            "🧸 Enna ipdi panra? Unakku enna pudikkum nu enakku theriyum! 'Yes' thodu! ❤️",
+            "🧸 'No' button-ah naan block panniduven paaru! Olunga 'Yes' click pannu! 😤💕",
+            "🧸 Please Madhu... Teddy-kkaga 'Yes' click pannu! 🥹✨"
+        ];
+
+        function noClicked() {
+            var noBtn = document.getElementById('noBtn');
+            document.getElementById('teddyIcon').innerHTML = "🧸🥺";
+            document.getElementById('teddySpeech').innerText = teddyMessages[noCount % teddyMessages.length];
+            noCount++;
+            var x = (Math.random() - 0.5) * 140;
+            var y = (Math.random() - 0.5) * 60;
+            noBtn.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+        }
+
+        function yesClicked() {
+            document.getElementById('teddyIcon').innerHTML = "🧸🥳❤️";
+            document.getElementById('teddySpeech').innerText = "Yayyy! Enakku theriyum Madhu! ❤️✨";
+            launchConfetti();
+            setTimeout(function() { goToPage(7); }, 1200);
+        }
+
+        function openSecretLetter() {
+            document.getElementById('envelopeIcon').style.display = 'none';
+            document.getElementById('tapEnvText').style.display = 'none';
+            document.getElementById('secretLetterBox').style.display = 'block';
+            launchConfetti();
+        }
+
+        function startEffects() {
+            var container = document.getElementById('bgEffects');
+            var symbols = ['❤️', '✨', '🌸', '💖', '🎂'];
+            setInterval(function() {
+                var item = document.createElement('div');
+                item.classList.add('floating-item');
+                item.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.fontSize = (Math.random() * 14 + 12) + 'px';
+                item.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                container.appendChild(item);
+                setTimeout(function() { item.remove(); }, 6000);
+            }, 450);
+        }
+
+        function launchConfetti() {
+            var container = document.getElementById('bgEffects');
+            for (var i = 0; i < 25; i++) {
+                var conf = document.createElement('div');
+                conf.classList.add('floating-item');
+                conf.innerText = ['🎉', '✨', '❤️', '🥳'][Math.floor(Math.random() * 4)];
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.fontSize = '22px';
+                conf.style.animationDuration = '2.5s';
+                container.appendChild(conf);
+                setTimeout(function() { conf.remove(); }, 2500);
+            }
+        }
+    </script>
+</body>
+</html>
